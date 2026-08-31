@@ -45,6 +45,10 @@ add_zero : (n : nat) -> Path nat (add zero n) n = split
   zero  -> <i> zero
   suc n -> <i> suc (add_zero n @ i)
 
+add_zero2 : (n : nat) -> Path nat n (add zero n) = split
+  zero  -> <i> zero
+  suc n -> <i> suc (add_zero2 n @ i)
+
 add_suc (a:nat) : (n : nat) -> Path nat (add (suc a) n) (suc (add a n)) = split
   zero  ->  <i> suc a
   suc m -> <i> suc (add_suc a m @ i)
